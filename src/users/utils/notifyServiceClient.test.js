@@ -152,7 +152,7 @@ describe('notifyServiceClient', () => {
       mockResponse.statusText = 'Internal Server Error'
       mockResponse.text.mockResolvedValue('Service unavailable')
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
 
       await expect(sendNotification(payload, testRequestId)).rejects.toThrow(
         'Notification service error: 500 - Service unavailable'
@@ -182,7 +182,7 @@ describe('notifyServiceClient', () => {
       connectionError.code = 'ECONNREFUSED'
       mockFetch.mockRejectedValue(connectionError)
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
 
       await expect(sendNotification(payload, testRequestId)).rejects.toThrow(
         'Connection refused'
@@ -194,7 +194,7 @@ describe('notifyServiceClient', () => {
       timeoutError.code = 'ETIMEDOUT'
       mockFetch.mockRejectedValue(timeoutError)
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
 
       await expect(sendNotification(payload, testRequestId)).rejects.toThrow(
         'Request timeout'
@@ -206,7 +206,7 @@ describe('notifyServiceClient', () => {
       networkError.code = 'ENETWORK'
       mockFetch.mockRejectedValue(networkError)
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
 
       await expect(sendNotification(payload, testRequestId)).rejects.toThrow(
         'Network error'
@@ -220,7 +220,7 @@ describe('notifyServiceClient', () => {
         '{"messageId": "msg-123", "status": "sent"}'
       )
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
       const result = await sendNotification(payload, testRequestId)
 
       expect(result).toEqual({ messageId: 'msg-123', status: 'sent' })
@@ -229,7 +229,7 @@ describe('notifyServiceClient', () => {
     it('should return null on empty response body', async () => {
       mockResponse.text.mockResolvedValue('')
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
       const result = await sendNotification(payload, testRequestId)
 
       expect(result).toBeNull()
@@ -238,7 +238,7 @@ describe('notifyServiceClient', () => {
     it('should return fallback string on invalid JSON response', async () => {
       mockResponse.text.mockResolvedValue('invalid json response')
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
       const result = await sendNotification(payload, testRequestId)
 
       expect(result).toBe('Unable to parse response')
@@ -247,7 +247,7 @@ describe('notifyServiceClient', () => {
     it('should return fallback string when response text read fails', async () => {
       mockResponse.text.mockRejectedValue(new Error('Failed to read response'))
 
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
       const result = await sendNotification(payload, testRequestId)
 
       expect(result).toBe('Unable to parse response')
@@ -256,7 +256,7 @@ describe('notifyServiceClient', () => {
 
   describe('Request configuration', () => {
     it('should set correct headers', async () => {
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
 
       await sendNotification(payload, 'custom-request-id')
 
@@ -275,7 +275,7 @@ describe('notifyServiceClient', () => {
     it('should serialize payload correctly', async () => {
       const payload = {
         phoneNumber: '07123456789',
-        templateId: templateId,
+        templateId,
         personalisation: {
           location: 'London, City of Westminster',
           userName: 'Test User'
@@ -293,7 +293,7 @@ describe('notifyServiceClient', () => {
     })
 
     it('should use configured service URL', async () => {
-      const payload = { phoneNumber: '07123456789', templateId: templateId }
+      const payload = { phoneNumber: '07123456789', templateId }
 
       await sendNotification(payload, testRequestId)
 

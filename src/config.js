@@ -177,13 +177,13 @@ const config = convict({
     email: {
       doc: 'Ricardo API login email',
       format: String,
-      default: 'maruthi.chokkanathan@cognizant.com',
+      default: '',
       env: 'RICARDO_API_EMAIL'
     },
     password: {
       doc: 'Ricardo API login password',
       format: String,
-      default: 'Mr5e7TFseqzD8Mt#',
+      default: '',
       env: 'RICARDO_API_PASSWORD',
       sensitive: true
     },
@@ -343,7 +343,5 @@ const config = convict({
     }
   }
 })
-
 config.validate({ allowed: 'strict' })
-
 export { config }
